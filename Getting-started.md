@@ -97,7 +97,7 @@ Let's, for instance, count number of alignments which have mapping quality not l
 
 This is equivalent to samtools <code>-c -q50</code>. The code above also runs in parallel, with no significant change in execution time. Cool, huh? ;-)
 
-### Output them to BAM file
+### Output reads to BAM file
 
 Counting is not that interesting, let's save them to somewhere. For that, you need to import bamoutput module:
     
@@ -115,3 +115,34 @@ Counting is not that interesting, let's save them to somewhere. For that, you ne
                  filtered,
                  0);                       // compression level -- zero is for so-called 'uncompressed BAM'
     }
+
+If you want to use stdout instead, import <code>std.stdio</code> module and create stream as follows:
+
+    auto output_stream = new BufferedFile(stdout.fileno, FileMode.Out, 8192); // the last is buffer size
+
+### Modify reads
+
+You can easily change existing tags and add new ones, as well as modifying alignment record fields. The only limitation is that after record is created, you can't change its sequence length. Such decision was made to prevent situation when lengths of sequence and quality data differ.
+
+Example:
+
+    Alignment modifyAlignment(Alignment alignment) { 
+        if (alignment["RG"].is_nothing) {
+            alignment["RG"] = Value("abc");
+            alignment["X1"] = Value(42);
+            alignment["X2"] = Value(3.14);
+        }
+        return alignment;
+    }
+    ...
+    auto alignments = map!modifyAlignment(bam.alignments);
+    ...
+
+Why does the library use ranges everywhere? Because parallelization is so easy:
+    
+    import std.parallelism;
+    ...
+    auto alignments = taskPool.map!modifyAlignment(bam.alignments, 5000); // tweak chunk size as needed
+    ...
+
+It might be a bit hard at first to think in terms of ranges, and write them instead of loops, but it offers a lot of benefits. You can apply algorithms from standard library, and combine ranges in various ways. They are the basic building blocks of Phobos, and this library follows the same approach.
