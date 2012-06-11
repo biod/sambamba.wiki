@@ -95,7 +95,7 @@ Let's, for instance, count number of alignments which have mapping quality not l
         writeln(walkLength(filtered));
     }
 
-This is equivalent to samtools <code>-c -q50</code>, which also runs in parallel, with no significant change in execution time. Cool, huh? ;-)
+This is equivalent to samtools <code>-c -q50</code>. The code above also runs in parallel, with no significant change in execution time. Cool, huh? ;-)
 
 ### Output them to BAM file
 
