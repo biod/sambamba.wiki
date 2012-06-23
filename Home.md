@@ -4,9 +4,13 @@ Sambamba is a set of tools and libraries for seriously fast parsing of SAM/BAM f
 
 A number of functions are production ready, e.g.
 
-* BAM parsing
-* SAM parsing
+* reading BAM
+* random access with existing index file
+* SAM/BAM output
 * ...
+
+(reading SAM will be implemented soon, see 'samragel' branch)
+
 
 Sambamba compiles into shared libraries and command line binaries. Here you can find a few tutorials on how to work with the library and tools.
 
