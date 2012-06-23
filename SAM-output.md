@@ -20,6 +20,6 @@ Is better suited for pipelining purposes. Since D streams cause too much overhea
 
 Instead of using <code>std.c.stdio.stdout</code> directly, you can use <code>std.stdio</code>. For that, you should use <code>getFP()</code> method of <code>std.stdio.File</code>. For example, <code>std.stdio.stdout.getFP()</code> is exactly the same as <code>std.c.stdio.stdout</code> (except you must cast it to FILE*).
 
-### to_sam
+### toSam
 
 Is better suited for assertions in unit tests, or maybe some GUI applications where you have to keep string in memory.
