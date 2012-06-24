@@ -17,5 +17,9 @@ If a class instance is needed only in the current scope, it can be allocated on 
 Unfortunately, write/writef/etc. are slow. Use good old printf instead. To output not zero-terminated D string, use "%.*s" format string:
     <code>printf("%.*s", str.length, str.ptr);</code>
 
+However, <code>printf</code> is also relatively slow because it parses format string each time you call it. Therefore, it's better to avoid it if you want maximum performance.
+
+The best approach is to use <code>fwrite()</code> only, preparing the string in memory. In case your strings are short, you can use <code>alloca</code> to build them on stack, and then write to a stream. That allows to avoid any memory allocations.
+
 ### std.traits.hasIndirections
 Useful for making library with C-like interface, when you need to manually allocate/deallocate memory. Allows to eliminate unnecessary GC.addRange/GC.removeRange calls. Avoiding them manually is dangerous due to possible future changes which might break your code, while <code>static if</code> + <code>hasIndirections</code> makes your code safe.
