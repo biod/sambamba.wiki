@@ -8,13 +8,17 @@ If you use Linux distribution, the compiler is likely to be in repositories. How
 
 For Arch Linux, use 
 
+```sh
     pacman -S dmd libphobos2
+```
 
 Mac and Windows users can use installers available at http://dlang.org/download.html (2nd and 3rd links).
 
 ### Library
 
+```sh
     git clone https://github.com/lomereiter/BAMread.git
+```
 
 ## First steps
 
@@ -26,6 +30,7 @@ Let's start with very simple example, counting number of reads in BAM file.
 For that, create a file <code>count.d</code> in root directory of the library
 (for the sake of brevity, no checks are done on command-line arguments):
 
+```d
     import bamfile;
     import std.stdio;
     import std.range;
@@ -34,6 +39,7 @@ For that, create a file <code>count.d</code> in root directory of the library
         auto alignments = BamFile(args[1]).alignments;
         writeln(walkLength(alignments));
     }
+```
 
 How to compile it? No need to do that separately! You can just "chmod +x" and add this line at the top of the file:
 
@@ -72,20 +78,23 @@ Have you noticed the difference? In 8 seconds, the code was compiled and then ex
 
 And then run the produced executable as usual:
 
+```sh
     $ time ./count ../HG00476.chrom11.ILLUMINA.bwa.CHS.low_coverage.20111114.bam
     10585955
 
     real    0m5.153s
     user    0m23.049s
     sys     0m1.236s
+```
 
-The user time is much closer now, eh? (In general, for maximum performance I'd recommend using GDC and gdmd, but that's another topic.) 
+The user time is much closer now, eh? (In general, for maximum performance I'd recommend using GDC and gdmd, but that's another topic.)
 
 ### Use algorithms from standard library
 
 That's really easy. Suppose you want to filter reads satisfying certain conditions. 
 Let's, for instance, count number of alignments which have mapping quality not less than 50:
 
+```d
     #!/usr/bin/rdmd
     import bamfile, std.algorithm, std.range, std.stdio;
 
@@ -94,13 +103,15 @@ Let's, for instance, count number of alignments which have mapping quality not l
         auto filtered = filter!"a.mapping_quality >= 50"(alignments);
         writeln(walkLength(filtered));
     }
+```
 
 This is equivalent to samtools <code>-c -q50</code>. The code above also runs in parallel, with no significant change in execution time. Cool, huh? ;-)
 
 ### Output reads to BAM file
 
 Counting is not that interesting, let's save them to somewhere. For that, you need to import bamoutput module:
-    
+  
+```d  
     #!/usr/bin/rdmd
     import bamfile, bamoutput, std.algorithm, std.stream;
 
@@ -115,10 +126,13 @@ Counting is not that interesting, let's save them to somewhere. For that, you ne
                  filtered,
                  0);                       // compression level -- zero is for so-called 'uncompressed BAM'
     }
+```
 
 If you want to use stdout instead, import <code>std.stdio</code> module and create stream as follows:
 
+```d
     auto output_stream = new BufferedFile(stdout.fileno, FileMode.Out, 8192); // the last is buffer size
+```
 
 ### Modify reads
 
@@ -126,6 +140,7 @@ You can easily change existing tags and add new ones, as well as modifying align
 
 Example:
 
+```d
     Alignment modifyAlignment(Alignment alignment) { 
         if (alignment["RG"].is_nothing) {
             alignment["RG"] = Value("abc");
@@ -137,12 +152,15 @@ Example:
     ...
     auto alignments = map!modifyAlignment(bam.alignments);
     ...
+```
 
 Why does the library use ranges everywhere? Because parallelization is so easy:
-    
+ 
+```d   
     import std.parallelism;
     ...
     auto alignments = taskPool.map!modifyAlignment(bam.alignments, 5000); // tweak chunk size as needed
     ...
+```
 
 It might be a bit hard at first to think in terms of ranges, and write them instead of loops, but it offers a lot of benefits. You can apply algorithms from standard library, and combine ranges in various ways. They are the basic building blocks of Phobos, and this library follows the same approach.
