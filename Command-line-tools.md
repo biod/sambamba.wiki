@@ -2,7 +2,7 @@ There's a command line tool Sambamba, built on top of the library, located in <c
 
 ## sambamba
 
-    Usage: sambamba [options] <input.bam> [region1 [...]]
+    Usage: sambamba [options] <input.bam | input.sam> [region1 [...]]
 
     Options: -q, --quality-threshold=THRESHOLD
                         skip reads with mapping quality < THRESHOLD
