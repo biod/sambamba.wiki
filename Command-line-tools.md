@@ -20,6 +20,10 @@ There's a command line tool Sambamba, built on top of the library, located in <c
                         output only count of matching records, hHI are ignored
              -v, --valid
                     output only valid alignments
+             -S, --sam-input
+                    specify that input is in SAM format
+                    (unnecessary if input file has .sam extension)
+
 
 Regions are specified as in samtools, e.g. "chr1:1,000-2000" or "chr2" or "chr3:1,000,000".
 The tool outputs reads in SAM format by default, but you can also specify JSON.
