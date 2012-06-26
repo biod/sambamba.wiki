@@ -4,10 +4,9 @@ Welcome to the Sambamba wiki!
 
 Sambamba is a library plus a set of command-line tools for working with SAM/BAM file formats which are used for storing next generation sequencing (NGS) datasets. The ultimate goal is to provide a flexible and easy-to-use library, yet with very solid performance, taking advantage of modern multi-core CPUs. The code base is written in functional style, and is designed to be easily maintainable, correct, pragmatic, and something to build other functionality on. 
 
-Currently the library provides full BAM reading support and BAM/SAM output, at speeds comparable to samtools. 
+Currently the library provides full BAM/SAM support, both reading and output, at speeds comparable to samtools. 
 
 A number of functions are production ready, see [sambamba tool documentation](https://github.com/lomereiter/sambamba/wiki/Command-line-tools)
-(reading SAM will be implemented soon, see 'samragel' branch)
 
 ### How to use the library
 
