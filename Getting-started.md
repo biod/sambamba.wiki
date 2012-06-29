@@ -2,17 +2,26 @@
 
 ### Compiler
 
-First, you need to install DMD compiler. (This tutorial doesn't touch GDC because it's a bit harder to get working.)
+First, you need to install DMD compiler. (This tutorial doesn't touch GDC or LDC because they're a bit harder to get working.)
 
 If you use Linux distribution, the compiler is likely to be in repositories. However, if it is missing or outdated, there're packages for Fedora, OpenSUSE, and Ubuntu on the official website: http://dlang.org/download.html
 
 For Arch Linux, use 
 
 ```sh
-    pacman -S dmd libphobos2
+    pacman -S dmd libphobos
 ```
 
-Mac and Windows users can use installers available at http://dlang.org/download.html (2nd and 3rd links).
+Mac users can install DMD with <code>homebrew</code>:
+
+```sh
+    brew install dmd
+```
+
+Windows users can use the installer available at http://dlang.org/download.html (2nd and 3rd links).
+
+
+Also, there is a DVM tool which has binaries for all common platforms and allows to install several versions of DMD [https://bitbucket.org/doob/dvm/wiki/Home](https://bitbucket.org/doob/dvm/wiki/Home) - much like RVM for Ruby.
 
 ### Library
 
