@@ -101,7 +101,7 @@ On both machines, sambamba was built with GDC compiler (which is used for buildi
   </tr>
   <tr>
     <td>sambamba view HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam -c -F "[RG] == 'ERR016156' and proper_pair and first_of_pair and not duplicate" 20:1000000-3000000</td>
-    <td>0.58s</td><td>50MB</td><td>141%</td>
+    <td>0.53s</td><td>50MB</td><td>144%</td>
     <td>0.20s</td><td>50MB</td><td>208%</td>   
   </tr>
   <tr>
