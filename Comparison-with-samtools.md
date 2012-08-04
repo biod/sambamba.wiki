@@ -88,6 +88,16 @@ On both machines, sambamba was built with GDC compiler (which is used for buildi
     <td>13.60s</td><td>1.4MB</td><td>92%</td>
     <td>8.73s</td><td>1.4MB</td><td>93%</td>
   </tr>
+  <tr>
+    <td>sambamba view -f bam HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam 20:10,000,000-20,000,000 -F "mapping_quality >= 50" -o test.bam</td>
+    <td>22.96s</td><td>90MB</td><td>98%</td>
+    <td>5.24s</td><td>90MB</td><td>250%</td>
+  </tr>
+  <tr>
+    <td>samtools view -b HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam 20:10,000,000-20,000,000 -q50 -o test.bam</td>
+    <td>23.12s</td><td>1.8MB</td><td>96%</td>
+    <td>10.83s</td><td>1.8MB</td><td>98%</td>
+  </tr>
   <tr><th colspan="7">the file fully cached in RAM</th></tr>
   <tr>
     <td>sambamba index HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam</td>
