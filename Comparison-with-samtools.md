@@ -7,7 +7,7 @@
     <th>Feature</th><th>sambamba view</th><th>samtools view</th><th>Notes</th>
   </tr>
   <tr>
-     <td>BAM support</td><td bgcolor="Yellow">Input only</td><td bgcolor="Lime">Full</td><td>sambamba view doesn't yet have option to output BAM</td>
+     <td>BAM support</td><td bgcolor="Green">Full</td><td bgcolor="Lime">Full</td><td></td>
   </tr>
   <tr>
      <td>SAM support</td><td bgcolor="Lime">Full</td><td bgcolor="Lime">Full</td><td>sambamba skips (syntactically) invalid tags and sets invalid fields to default values</td>
