@@ -13,7 +13,7 @@
      <td>SAM support</td><td bgcolor="Lime">Full</td><td bgcolor="Lime">Full</td><td>sambamba skips (syntactically) invalid tags and sets invalid fields to default values</td>
   </tr>
   <tr>
-     <td>Error messages</td><td bgcolor="Lime">Descriptive</td><td bgcolor="Yellow">Sloppy</td><td>Where samtools says just 'truncated file', sambamba prints detailed error message with a description what is wrong with BAM file</td>
+     <td>Error messages</td><td bgcolor="Lime">Descriptive</td><td bgcolor="Yellow">Incomplete</td><td>Where samtools says just 'truncated file', sambamba prints detailed error message with a description what is wrong with BAM file</td>
   </tr>
   <tr>
      <td>Multithreaded BAM decompression</td><td bgcolor="Lime">Yes</td><td bgcolor="Red">No</td><td></td>
