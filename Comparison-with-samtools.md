@@ -72,7 +72,7 @@ On both machines, sambamba was built with GDC compiler (which is used for buildi
 
 <table>
   <tr>
-    <th rowspan="2">Command line</th><th colspan="3">1st configuration</th><th colspan="3">2nd configuration</th>
+    <th rowspan="2">Command line</th><th colspan="3">1st configuration (1 core)</th><th colspan="3">2nd configuration (8 core)</th>
   </tr>
   <tr>
     <th>Time</th><th>Max. memory used</th><th>CPU load</th><th>Time</th><th>Max. memory used</th><th>CPU load</th>
