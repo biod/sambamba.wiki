@@ -70,53 +70,307 @@ Here are some benchmarks on two configurations:
 
 On both machines, sambamba was built with GDC compiler (which is used for building debian packages), and samtools was built with its default makefile using gcc -02.
 
+Tools were tested on HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam (denoted by $FILENAME in command lines), 301MB in size.
+
 <table>
   <tr>
-    <th rowspan="2">Command line</th><th colspan="3">1st configuration (1 core)</th><th colspan="3">2nd configuration (8 core)</th>
+    <th colspan='8'>
+      Indexing BAM file (empty file cache)
+    </th>
   </tr>
   <tr>
-    <th>Time</th><th>Max. memory used</th><th>CPU load</th><th>Time</th><th>Max. memory used</th><th>CPU load</th>
-  </tr>
-  <tr><th colspan="7">the file being fully read from disk (empty file cache)</th></tr>
-  <tr>
-    <td>sambamba index HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam</td>
-    <td>12.29s</td><td>32MB</td><td>147%</td>
-    <td>6.96s</td><td>32MB</td><td>139%</td>
-  </tr>
-  <tr>
-    <td>samtools index HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam</td>
-    <td>13.60s</td><td>1.4MB</td><td>92%</td>
-    <td>8.73s</td><td>1.4MB</td><td>93%</td>
+    <th colspan='4' width='50%'>
+      sambamba index $FILENAME
+    </th>
+    <th colspan='4' width='50%'>
+      samtools index $FILENAME
+    </th>
   </tr>
   <tr>
-    <td>sambamba view -f bam HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam 20:10,000,000-20,000,000 -F "mapping_quality >= 50" -o test.bam</td>
-    <td>22.96s</td><td>90MB</td><td>98%</td>
-    <td>5.24s</td><td>90MB</td><td>250%</td>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
   </tr>
   <tr>
-    <td>samtools view -b HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam 20:10,000,000-20,000,000 -q50 -o test.bam</td>
-    <td>23.12s</td><td>1.8MB</td><td>96%</td>
-    <td>10.83s</td><td>1.8MB</td><td>98%</td>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      12.29s
+    </td>
+    <td>
+      32MB
+    </td>
+    <td>
+      147%
+    </td>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      13.6s
+    </td>
+    <td>
+      1.4MB
+    </td>
+    <td>
+      92%
+    </td>
   </tr>
-  <tr><th colspan="7">the file fully cached in RAM</th></tr>
   <tr>
-    <td>sambamba index HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam</td>
-    <td>9.43s</td><td>32MB</td><td>188%</td>
-    <td>2.21s</td><td>32MB</td><td>433%</td>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      6.96s
+    </td>
+    <td>
+      32MB
+    </td>
+    <td>
+      139%
+    </td>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      8.73s
+    </td>
+    <td>
+      1.4MB
+    </td>
+    <td>
+      93%
+    </td>
   </tr>
   <tr>
-    <td>samtools index HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam</td>
-    <td>12.08s</td><td>1.4MB</td><td>99%</td>
-    <td>7.98s</td><td>1.4MB</td><td>100%</td>
+    <th colspan='8'>
+      Indexing BAM file (file fully cached into RAM)
+    </th>
   </tr>
   <tr>
-    <td>sambamba view HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam -c -F "[RG] == 'ERR016156' and proper_pair and first_of_pair and not duplicate" 20:1000000-3000000</td>
-    <td>0.53s</td><td>50MB</td><td>144%</td>
-    <td>0.20s</td><td>50MB</td><td>208%</td>   
+    <th colspan='4' width='50%'>
+      sambamba index $FILENAME
+    </th>
+    <th colspan='4' width='50%'>
+      samtools index $FILENAME
+    </th>
   </tr>
   <tr>
-    <td>samtools view HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam -c -r 'ERR016156' -f66 -F1024  20:1000000-3000000</td>
-    <td>0.42s</td><td>1.3MB</td><td>99%</td>
-    <td>0.27s</td><td>1.5MB</td><td>100%</td>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
+  </tr>
+  <tr>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      9.43s
+    </td>
+    <td>
+      32MB
+    </td>
+    <td>
+      188%
+    </td>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      12.08s
+    </td>
+    <td>
+      1.4MB
+    </td>
+    <td>
+      99%
+    </td>
+  </tr>
+  <tr>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      2.21s
+    </td>
+    <td>
+      32MB
+    </td>
+    <td>
+      433%
+    </td>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      7.98s
+    </td>
+    <td>
+      1.4MB
+    </td>
+    <td>
+      100%
+    </td>
+  </tr>
+  <tr>
+    <th colspan='8'>
+      Filtering reads from a region, with BAM output (empty file cache)
+    </th>
+  </tr>
+  <tr>
+    <th colspan='4' width='50%'>
+      sambamba view -f bam $FILENAME 20:10,000,000-20,000,000 -F "mapping_quality >= 50" -o test.bam
+    </th>
+    <th colspan='4' width='50%'>
+      samtools view -b $FILENAME 20:10,000,000-20,000,000 -q50 -o test.bam
+    </th>
+  </tr>
+  <tr>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
+  </tr>
+  <tr>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      22.96s
+    </td>
+    <td>
+      90MB
+    </td>
+    <td>
+      98%
+    </td>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      23.16s
+    </td>
+    <td>
+      1.8MB
+    </td>
+    <td>
+      96%
+    </td>
+  </tr>
+  <tr>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      5.24s
+    </td>
+    <td>
+      90MB
+    </td>
+    <td>
+      250%
+    </td>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      10.83s
+    </td>
+    <td>
+      1.8MB
+    </td>
+    <td>
+      98%
+    </td>
+  </tr>
+  <tr>
+    <th colspan='8'>
+      Counting reads from a region (file fully cached into RAM)
+    </th>
+  </tr>
+  <tr>
+    <th colspan='4' width='50%'>
+      sambamba view $FILENAME -c -F "[RG] == 'ERR016156' and proper_pair and first_of_pair and not duplicate" 20:1000000-3000000
+    </th>
+    <th colspan='4' width='50%'>
+      samtools view $FILENAME -c -r 'ERR016156' -f66 -F1024 20:1000000-3000000
+    </th>
+  </tr>
+  <tr>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
+    <th>Configuration</th>
+    <th>Time</th>
+    <th>Memory usage</th>
+    <th>CPU load</th>
+  </tr>
+  <tr>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      0.53s
+    </td>
+    <td>
+      50MB
+    </td>
+    <td>
+      144%
+    </td>
+    <td>
+      Intel Atom N450
+    </td>
+    <td>
+      0.42s
+    </td>
+    <td>
+      1.3MB
+    </td>
+    <td>
+      99%
+    </td>
+  </tr>
+  <tr>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      0.2s
+    </td>
+    <td>
+      50MB
+    </td>
+    <td>
+      208%
+    </td>
+    <td>
+      2x Intel Xeon E5310
+    </td>
+    <td>
+      0.27s
+    </td>
+    <td>
+      1.5MB
+    </td>
+    <td>
+      100%
+    </td>
   </tr>
 </table>
