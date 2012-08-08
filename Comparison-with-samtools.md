@@ -352,7 +352,7 @@ Tools were tested on HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam 
       2x Intel Xeon E5310
     </td>
     <td>
-      0.2s
+      0.20s
     </td>
     <td>
       50MB
@@ -374,3 +374,9 @@ Tools were tested on HG00125.chrom20.ILLUMINA.bwa.GBR.low_coverage.20111114.bam 
     </td>
   </tr>
 </table>
+
+## Conclusion
+
+As you can see, `sambamba` exploits parallelism where `samtools` does not. The faster the storage you use, the more the speedup is (see results for indexing).
+
+However, there're some drawbacks at the moment. Memory usage is higher due to extensive use of various buffers, and region queries are slower in some cases (though not much, about 10-20%). 
