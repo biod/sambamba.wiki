@@ -68,9 +68,9 @@ Let's try that on 8-core server (thanks to Pjotr Prins for providing this enviro
     $ time ./count.d ../HG00476.chrom11.ILLUMINA.bwa.CHS.low_coverage.20111114.bam
     10585955
 
-    real    0m8.042s
-    user    0m30.690s
-    sys     0m1.684s
+    real    0m9.129s
+    user    0m31.202s
+    sys     0m2.168s
 
 Compare that with latest samtools compiled from trunk:
 
@@ -81,9 +81,9 @@ Compare that with latest samtools compiled from trunk:
     user    0m21.929s
     sys     0m0.420s
 
-Have you noticed the difference? In 8 seconds, the code was compiled and then executed in parallel, using available cores. Yes, the total user time is a bit worse, but that's because some time was spent on compiling, and also we didn't use any compiler flags. You can use rdmd from command line like this:
+Have you noticed the difference? In 9 seconds, the code was compiled and then executed in parallel, using available cores. Yes, the total user time is a bit worse, but that's because some time was spent on compiling, and also we didn't use any compiler flags. You can use rdmd from command line like this:
 
-    rdmd -O -release -inline --build-only ./count.d
+    rdmd -O -release -inline --build-only --force ./count.d
 
 And then run the produced executable as usual:
 
@@ -91,9 +91,9 @@ And then run the produced executable as usual:
     $ time ./count ../HG00476.chrom11.ILLUMINA.bwa.CHS.low_coverage.20111114.bam
     10585955
 
-    real    0m5.153s
-    user    0m23.049s
-    sys     0m1.236s
+    real    0m5.942s
+    user    0m23.381s
+    sys     0m1.648s
 ```
 
 The user time is much closer now, eh? (In general, for maximum performance I'd recommend using GDC and gdmd, but that's another topic.)
