@@ -1,34 +1,18 @@
-There's a command line tool Sambamba, built on top of the library, located in <code>CLItools/</code> directory. For compilation you need either DMD compiler (install from repository of download from http://dlang.org/download.html) or GDC (install according to instructions on https://bitbucket.org/goshawk/gdc/wiki/Home)
+There are several command line tools, located in <code>CLItools/</code> directory. For compilation you need either DMD compiler (install from repository of download from http://dlang.org/download.html) or GDC (install according to instructions on https://bitbucket.org/goshawk/gdc/wiki/Home)
 
-## sambamba
+You can either build executables separately (see Makefile goals), or build a single executable `sambamba`
 
-    Usage: sambamba [options] <input.bam | input.sam> [region1 [...]]
+## Documentation
 
-    Options: -q, --quality-threshold=THRESHOLD
-                        skip reads with mapping quality < THRESHOLD
-             -r, --read-group=READGROUP
-                        output only reads from read group READGROUP
-             -f, --format=sam|json
-                        specify which format to use for output (default is SAM)
-             -h, --with-header
-                        print header before reads
-             -H, --header
-                        output only header
-             -I, --reference-info
-                        output only reference names and lengths in JSON
-             -c, --count
-                        output only count of matching records, hHI are ignored
-             -v, --valid
-                    output only valid alignments
-             -S, --sam-input
-                    specify that input is in SAM format
-                    (unnecessary if input file has .sam extension)
+HTML versions of man pages are available for all tools:
 
+* [sambamba view](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-view%5D-documentation)
+* [sambamba index](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-index%5D-documentation)
+* [sambamba sort](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-sort%5D-documentation)
+* [sambamba merge](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-merge%5D-documentation)
+* [sambamba flagstat](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-flagstat%5D-documentation)
 
-Regions are specified as in samtools, e.g. "chr1:1,000-2000" or "chr2" or "chr3:1,000,000".
-The tool outputs reads in SAM format by default, but you can also specify JSON.
-
-### How to compile
+## How to compile
 
     cd CLItools/
     make sambamba-dmd
