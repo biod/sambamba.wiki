@@ -19,7 +19,7 @@
      <td>Multithreaded BAM decompression</td><td bgcolor="Lime">Yes</td><td bgcolor="Red">No</td><td></td>
   </tr>
   <tr>
-     <td>Non-seekable file stream support</td><td bgcolor="Red">No</td><td bgcolor="Lime">Yes</td><td></td>
+     <td>Non-seekable file stream support</td><td bgcolor="Lime">Yes</td><td bgcolor="Lime">Yes</td><td></td>
   </tr>
   <tr>
      <td>Skipping invalid reads</td><td bgcolor="Lime">Optional</td><td bgcolor="Red">No</td><td>Sambamba library also includes a module for creating custom validation tools</td>
