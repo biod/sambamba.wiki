@@ -1,13 +1,11 @@
 ## Serial access
 
-Open your BAM file and use <code>alignments</code> property:
+Just open your BAM file and use <code>alignments</code> property:
 
     auto bamfile = BamFile("mybamfile.bam");
     foreach (alignment; bamfile.alignments) {
         ...
     }
-
-It's worth noting that <code>bamfile.alignments</code> keeps its internal state. If you break from the above loop, when you access this range again, it will start iterating from the position where it stopped. In order to reset <code>alignments</code>, use <code>bamfile.rewind()</code> method.
 
 ## Random access
 
@@ -17,15 +15,22 @@ In order to avoid decompressing the same block several times, simple FIFO cache 
 
 Throughout the library, regions are specified as 0-based, half-open intervals <code>[beg, end)</code>, which are represented in D code as <code>[beg .. end]</code>, using slice syntax. (That is, e.g. <code>[100 .. 200]</code> corresponds to <code>101-200</code> in samtools.)
 
-But first, you need to specify reference you're going to work with. This can be done in two ways.
+However, records in BAM file can be aligned to different sequences. Therefore you need to know which reference sequence you want to work with.
+
+### Getting list of reference sequences mentioned in BAM file header
+
+    ReferenceSequenceInfo[] references = bamfile.reference_sequences;
+    foreach (seq; references) {
+        writeln(seq.name, " ", seq.length);
+    }
 
 ### Accessing by index
 
-    ReferenceSequence reference = bamfile.reference(4);
+    auto reference = bamfile.reference(4);
 
 ### Accessing by name
 
-    ReferenceSequence reference = bamfile["chr2"];
+    auto reference = bamfile["chr2"];
 
 --------------------------------------------------
 
