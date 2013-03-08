@@ -1,4 +1,4 @@
-There are several command line tools, located in <code>CLItools/</code> directory. For compilation you need either DMD compiler (install from repository of download from http://dlang.org/download.html) or GDC (install according to instructions on https://bitbucket.org/goshawk/gdc/wiki/Home)
+For compilation you need either DMD compiler (install from repository of download from http://dlang.org/download.html) or LDC (https://github.com/ldc-developers/ldc)
 
 You can either build executables separately (see Makefile goals), or build a single executable `sambamba`
 
@@ -10,11 +10,13 @@ HTML versions of man pages are available for all tools:
 * [sambamba index](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-index%5D-documentation)
 * [sambamba sort](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-sort%5D-documentation)
 * [sambamba merge](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-merge%5D-documentation)
+* [sambamba slice](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-slice%5D-documentation)
 * [sambamba flagstat](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-flagstat%5D-documentation)
 
 ## How to compile
 
-    cd CLItools/
-    make sambamba-dmd
+    make
 
-The executable <code>sambamba</code> will be in <code>CLItools/build</code> directory. You can just copy it to <code>/usr/local/bin</code>.
+The executable <code>sambamba</code> will be in <code>build/</code> directory. You can just copy it to <code>/usr/local/bin</code> or add the directory to <code>PATH</code>.
+
+In order to compile with optimizations, use LDC compiler and <code>sambamba-ldmd2-64</code> make target.
