@@ -34,7 +34,7 @@ the numbers of QC-passed/failed reads with 'is_paired' flag set)</li>
 <h2 id="OPTIONS">OPTIONS</h2>
 
 <dl>
-<dt><code>-n</code>, <code>--nthreads</code>=<var>NTHREADS</var>:</dt><dd><p></p>
+<dt><code>-t</code>, <code>--nthreads</code>=<var>NTHREADS</var>:</dt><dd><p></p>
 
 <pre><code>Specify number of threads to use for BAM decompression
 </code></pre></dd>
