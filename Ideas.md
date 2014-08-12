@@ -5,3 +5,7 @@ There will be a need to fetch regions from reference sequence, at least for pile
 ## SNP caller
 
 I have started porting Samtools caller to BioD, but the work is not finished (only mismatches are called). See BioD/bio/bam/snpcallers/maq.d
+
+## Sliding window support
+
+Rather than feed BED files in many cases 'programmed' sliding window support would be really useful (Joep de Ligt)
