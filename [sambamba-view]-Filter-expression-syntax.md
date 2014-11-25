@@ -12,13 +12,19 @@ Strings are delimited by single quotes, if you need a single quote inside a stri
 
 ### Usage
 
-Reduce the BAM file to a BAM file containing reads on chromosome 1
+Reduce the BAM file to a BAM file containing reads on the second reference sequence
 
 ```sh
-sambamba view -F "ref_id==1" -f bam HG01375.mapped.ILLUMINA.bwa.CLM.low_coverage.20120522.bam > HG01375.mapped.ILLUMINA.bwa.CLM.low_coverage.20120522_chr1.bam
+sambamba view -F "ref_id==1" -f bam HG01375.mapped.ILLUMINA.bwa.CLM.low_coverage.20120522.bam > HG01375.mapped.ILLUMINA.bwa.CLM.low_coverage.20120522_chr2.bam
 ```
 
-### Examples of filter expressions
+Show all read names that start with ERR
+
+```sh
+sambamba view -F "read_name =~ /^ERR/" HG01375.mapped.ILLUMINA.bwa.CLM.low_coverage.20120522_chr1.bam
+```
+
+### More examples of filter expressions
 
 ```ruby
     mapping_quality >= 30 and ([RG] =~ /^abcd/ or [NM] == 7)
