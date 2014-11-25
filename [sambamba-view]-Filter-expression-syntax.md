@@ -10,10 +10,20 @@ You can use <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</cod
 
 Strings are delimited by single quotes, if you need a single quote inside a string, escape it with <code>\\</code>.
 
+### Usage
+
+Reduce the BAM file to a BAM file containing reads on chromosome 1
+
+```sh
+sambamba view -F "ref_id==1" -f bam HG01375.mapped.ILLUMINA.bwa.CLM.low_coverage.20120522.bam > HG01375.mapped.ILLUMINA.bwa.CLM.low_coverage.20120522_chr1.bam
+```
+
 ### Examples of filter expressions
 
+```ruby
     mapping_quality >= 30 and ([RG] =~ /^abcd/ or [NM] == 7)
     read_name == 'abc\'def'
+```
 
 ## Basic conditions for flags
     
