@@ -1,10 +1,4 @@
 
-  <ol class='man-decor man-head man head'>
-    <li class='tl'>sambamba-mileup(1)</li>
-    <li class='tc'></li>
-    <li class='tr'>sambamba-mileup(1)</li>
-  </ol>
-
   <h2 id="NAME">NAME</h2>
 <p class="man-name">
   <code>sambamba-mileup</code> - <span class="man-whatis">make a pileup</span>
