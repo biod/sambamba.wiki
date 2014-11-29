@@ -10,6 +10,7 @@ HTML versions of man pages are available for all tools:
 * [sambamba index](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-index%5D-documentation)
 * [sambamba sort](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-sort%5D-documentation)
 * [sambamba merge](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-merge%5D-documentation)
+* [sambamba pileup](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-pileup%5D-documentation)
 * [sambamba slice](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-slice%5D-documentation)
 * [sambamba flagstat](https://github.com/lomereiter/sambamba/wiki/%5Bsambamba-flagstat%5D-documentation)
 
