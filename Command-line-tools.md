@@ -20,4 +20,4 @@ HTML versions of man pages are available for all tools:
 
 The executable <code>sambamba</code> will be in <code>build/</code> directory. You can just copy it to <code>/usr/local/bin</code> or add the directory to <code>PATH</code>.
 
-In order to compile with optimizations, use LDC compiler and <code>sambamba-ldmd2-64</code> make target.
+In order to compile with optimizations, use LDC compiler and <code>sambamba-ldmd2-64</code> make target. Note that the resulting sambamba binary will be smaller and much faster then the dmd compiled version.
