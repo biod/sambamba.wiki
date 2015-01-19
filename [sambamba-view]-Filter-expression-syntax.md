@@ -46,6 +46,7 @@ The following flag names are recognized:
   * secondary_alignment
   * failed_quality_control
   * duplicate
+  * supplementary
 
 ### Flag example
 
