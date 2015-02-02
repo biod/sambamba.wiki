@@ -2,7 +2,7 @@
 <div class='mp'>
 <h2 id="NAME">NAME</h2>
 <p class="man-name">
-  <code>sambamba-view</code> - <span class="man-whatis">tool for extracting information from SAM/BAM files</span>
+  <code>sambamba-view</code> - <span class="man-whatis">tool for extracting information from SAM/BAM/CRAM files</span>
 </p>
 
 <h2 id="SYNOPSIS">SYNOPSIS</h2>
@@ -11,7 +11,7 @@
 
 <h2 id="DESCRIPTION">DESCRIPTION</h2>
 
-<p><code>sambamba-view</code> allows to efficiently filter BAM file for alignments
+<p><code>sambamba-view</code> allows to efficiently view and filter BAM file for alignments
 satisfying various conditions, as well as access its SAM header and
 information about reference sequences. In order to make these data
 readily available for consumption by scripts in Perl/Python/Ruby,
@@ -23,6 +23,10 @@ option, the tool does NOT try to guess file format from extension.
 Beware that when reading SAM, the tool will skip tags which don't conform
 to the SAM/BAM specification, and set invalid fields to their default values.
 However, only syntax is checked, use <code>--valid</code> for full validation.</p>
+
+<p>
+CRAM functionality has been added recently. For more information on VIEW, see also the 
+<a href="http://samtools.sourceforge.net/samtools.shtml">original samtools documentation</a>.</p>
 
 <h2 id="FILTERING">FILTERING</h2>
 
