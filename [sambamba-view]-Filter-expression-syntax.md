@@ -47,6 +47,7 @@ The following flag names are recognized:
   * failed_quality_control
   * duplicate
   * supplementary
+  * chimeric
 
 ### Flag example
 
