@@ -73,6 +73,9 @@ List of string fields:
   * read_name
   * sequence
   * cigar
+  * strand ('+'/'-')
+  * ref_name
+  * mate_ref_name
 
 ### Example
 
