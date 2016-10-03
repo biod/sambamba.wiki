@@ -1,7 +1,7 @@
 
   <h2 id="NAME">NAME</h2>
 <p class="man-name">
-  <code>sambamba-mileup</code> - <span class="man-whatis">make a pileup</span>
+  <code>sambamba-mpileup</code> - <span class="man-whatis">make a pileup</span>
 </p>
 
 <h2 id="SYNOPSIS">SYNOPSIS</h2>
